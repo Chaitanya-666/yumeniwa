@@ -19,7 +19,6 @@
 + outbox queue
 === Explicit relationships
 === Trivial relationships
-=== How everyone reacts with each other
 
 /*
 - user : trivial with all relevant fields , user auth and all that holds great importance , this is a full fledged aggregation tracker , building and maintaining user profile is of importance to us , proper standard to maintain here 
