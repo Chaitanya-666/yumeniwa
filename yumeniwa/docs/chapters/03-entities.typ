@@ -12,7 +12,6 @@
 + storeRecord ( versioning defined here , fixed types decided already)
   - manual
   - provided
-  - gameRecord (handled very carefully because of limitations found in research, mostly manual entry with a helper hook of autofetch from steamwebapi )
 + store
   - client store
   - Central store
@@ -27,7 +26,6 @@
 - manga : with  relevant fields 
 - visual novel : with  relevant fields 
 - light novels : with  relevant fields 
-- game : with  relevant fields 
 - webnovel if possible : with  relevant fields 
 */
 

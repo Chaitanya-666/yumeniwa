@@ -1,6 +1,6 @@
 # Yumeniwa 夢庭
 
-*A one-stop tracker for otakus: anime, manga, light novels, visual novels and games, in one place you control.*
+*A one-stop tracker for otakus: anime, manga, light novels and visual novels, in one place you control.*
 
 > **Status:** under development. Design and decisions live in the wiki: [`yumeniwa/docs/yumeniwaDocumentation.pdf`](yumeniwa/docs/yumeniwaDocumentation.pdf).
 
@@ -9,7 +9,7 @@
 Tracking what you watch, read and play is scattered across apps, and each app depends on a single provider.
 
 - **One provider means one point of failure.** Trackers built on AniList or MyAnimeList stop working when that service does; on 21 October 2026 AniList took its site and public API offline over a PHP security vulnerability.
-- **No provider covers everything.** AniList tracks anime and manga at best; visual novels and games live elsewhere.
+- **No provider covers everything.** AniList tracks anime and manga at best; visual novels live elsewhere.
 
 ## What Yumeniwa does
 

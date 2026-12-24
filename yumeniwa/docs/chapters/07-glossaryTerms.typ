@@ -18,7 +18,7 @@
 / Remote: In Yumeniwa's Git analogy, the central store: each client syncs with it, as a local repository does with its remote.
 / Fast-forward (Yumeniwa): When a record changed on one side only, the change is applied to the other side automatically, without treating it as a conflict.
 / Aggregation: Yumeniwa collecting the user's records from a fixed set of providers into its own stores, like a funnel.
-/ Hook: A function that runs automatically when the user makes a manual entry. Once the fields its record type needs (such as name and type) are filled in, the hook fetches information about the item and shows it; the user can then edit it. Example: a game entry autofilled from the Steam Web API.
+/ Hook: A function that runs automatically when the user makes a manual entry. Once the fields its record type needs (such as name and type) are filled in, the hook fetches information about the item and shows it; the user can then edit it.
 / Outbox: A queue on the client that faces outwards, towards the central store. It holds the changes waiting to be committed while the network is lost or too slow.
 / Push batch: Everything the outbox gathered between losing the network (or sitting idle) and reconnecting. When the connection is back at a reasonable speed, the batch is flushed to the central store.
 / Base-version snapshot: The first version (v0) of every store. The initial import from all providers runs first and builds every store; no manual entry is allowed until it finishes. That state is v0, the first merge base. (Changed 6 Dec from v1.)
@@ -153,7 +153,6 @@
 / MangaUpdates: Manga and novel database (Baka-Updates) with user lists that the API can change; list writes can answer HTTP 412 with a five-second update delay (#link("https://api.mangaupdates.com")[docs]).
 / MangaDex: Manga site whose API can set a reading status. Today only _personal clients_ exist, usable only by the account that owns them; it has no novel type (#link("https://api.mangadex.org/docs/02-authentication/")[docs]).
 / VNDB: The Visual Novel Database. Its API can read and write a user's list with a token that has the `listwrite` permission (#link("https://api.vndb.org/kana")[docs]).
-/ Steam Web API: Valve's HTTP API for Steam data such as games and playtime. It needs an API key and offers no way to set a tracking status, so for Yumeniwa it is read-only (#link("https://developer.valvesoftware.com/wiki/Steam_Web_API")[docs]).
 
 === Stack
 / MongoDB: A document database that stores records as JSON-like documents (BSON) in collections.

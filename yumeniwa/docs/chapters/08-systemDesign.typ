@@ -117,13 +117,13 @@ Explicitly defining non-goals the things andor functionalities yumeniwa doesnt p
   title: [Status words],
 )[_Proposed_: written down, not settled. _Accepted_: settled; never edited again. _Superseded by ADR-NNN_: replaced by a newer record.]
 
-=== ADR-001: v1 providers: AniList, VNDB, Steam Web API
-*Status:* Accepted, 5 Dec 2026. Supersedes the provider draft of 31 Oct (project doc, decision log). \
-*Decision:* one provider per kind of media. AniList for anime, manga and light novels (LN as `MANGA` + format `NOVEL`); VNDB for visual novels; Steam Web API for games, read-only. Dropped: MyAnimeList, Kitsu, MangaDex, MangaUpdates.
+=== ADR-001: v1 providers: AniList, VNDB
+*Status:* Accepted, 5 Dec 2026; amended 25 Dec 2026 (scope, ADR-010). Supersedes the provider draft of 31 Oct (project doc, decision log). \
+*Decision:* one provider per kind of media. AniList for anime, manga and light novels (LN as `MANGA` + format `NOVEL`); VNDB for visual novels. Dropped: MyAnimeList, Kitsu, MangaDex, MangaUpdates.
 #tofill(done: [each dropped provider has a one-line reason, and every gap this creates is listed.])[
   *Context:* what did I need from a provider, and which facts in research guide 02 ruled each one in or out (write access, auth, CORS, terms, personal-client rules)? \
   *Consequences:* which users and media does this leave out? What happens when AniList is slow or down (its limit drops to 30 requests a minute when degraded)? \
-  *Rejected:* MyAnimeList, Kitsu, MangaDex, MangaUpdates, RetroAchievements: why each.
+  *Rejected:* MyAnimeList, Kitsu, MangaDex, MangaUpdates: why each.
 ]
 
 === ADR-002: MERN stack with JavaScript; MongoDB through Mongoose
@@ -194,15 +194,13 @@ Explicitly defining non-goals the things andor functionalities yumeniwa doesnt p
 *Decision:* no role-based access; the app exists for its one user.
 #tofill[*Consequences:* what does this remove from auth and the data model? What would adding a second role later cost?]
 
-=== ADR-009: Five media types, built one at a time
-*Status:* Accepted, 23 Oct 2026 (types); 5 Dec 2026 (order). \
-*Decision:* v1 tracks anime, manga, light novels, visual novels and games; web novels are nice-to-have. Built in the order anime → manga → light novels → visual novels → games, with anime in full depth first.
+=== ADR-009: Four media types, built one at a time
+*Status:* Accepted, 23 Oct 2026 (types); 5 Dec 2026 (order); amended 25 Dec 2026 (scope, ADR-010). \
+*Decision:* v1 tracks anime, manga, light novels and visual novels; web novels are nice-to-have. Built in the order anime → manga → light novels → visual novels, with anime in full depth first.
 #tofill[*Context:* why this order? *Consequences:* what in the data model must be general from day one so that manga does not force a rewrite of anime?]
 
-=== ADR-010: Games are tracked manually, with a Steam hook
-*Status:* Accepted, 5 Dec 2026 (Ch 2). \
-*Decision:* a game record is mostly manual (status, play diary, hours, achievements); when I make an entry, a hook fills the basics from the Steam Web API.
-#tofill[*Context:* no game tracker with a list-write API exists (research guide 02). *Consequences:* what happens when the hook runs offline, or Steam fails? What about games not on Steam?]
+=== ADR-010: Withdrawn
+*Status:* Withdrawn, 25 Dec 2026. Game tracking left the scope for good; the number is kept so that later ADRs do not shift.
 
 === ADR-011: Google Drive backups come after v1
 *Status:* Accepted, 31 Oct 2026. \

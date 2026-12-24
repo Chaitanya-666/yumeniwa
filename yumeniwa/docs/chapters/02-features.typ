@@ -24,12 +24,11 @@
     ),
     caption: [Versioning and merge granularity.],
   )
-+ Tracks atleast 5 fixed media types such as
++ Tracks atleast 4 fixed media types such as
   + Anime
   + Manga
   + Light novel
   + Visual novel
-  + Games
 + Shipped with essential providers :
   - confirmed providers are
     - For anime / light-novels / manga
@@ -41,14 +40,8 @@
       - mangadex
     - For visual novel
       - VNDB
-    - Games ( no explicit found mostly tracking to get meta and manual tracking )
-      - rich shape was observed we define for tracking a game as typical shape for leisure record + diary of play , status ( current , playing , completed , ongoing , etc ) , hours played , achievements , etc
-    - Depending on genre some games are liveservice while others being buy and complete at your own pace , mostly suggested for user to manually track but let tools allow to complete metadata / data information to be autocompleted by tools
-    - Confirmed source(s) to get information thus from
-      - SteamWebAPI
   - Exhaustive : covers enough width of media types they advertise
   - Allow api / easy auth : So that integration with our application is possible and easy
-+ Specifically for gameRecord since the mechanism and flow is mostly manual entry and define your rich shape , we introduce a *hook* when making manual entry typical trivials autofilled by SteamWebAPI as needed , further things fine grained and controlled by the end user
 (Below is the obvious requirement but we state it anyway as)
 + Bidirectional Sync : ensure not only stores are synced but the data is obviously synced with providers themselves
 === Nice to have

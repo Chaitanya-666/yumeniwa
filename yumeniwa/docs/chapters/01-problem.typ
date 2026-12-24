@@ -25,15 +25,14 @@ Many of the tracking apps made for otaku face one problem :
 these are reffered to as *manual* records , treated differently from *provider* records , you own them they still stay synced across your clients // store now needs to differentiate between either manual record or provider based records
 
 === Cannot track various media and niches
-+ one provider , say anilist can only offer services to track information about anime , manga at best , but what about otakus who like visual novels , gacha games as well , our solution
++ one provider , say anilist can only offer services to track information about anime , manga at best , but what about otakus who like visual novels as well , our solution
   - *aggregation* of providers for fetching across various media types
     - #note[V1 is restricted to a tested set of providers only.] With *bring your own providers(added very soon once base functionality works , important core aspect we wish to present as well)*
-    - *Only 5 media types initially*
+    - *Only 4 media types initially*
       + Anime
       + Manga
       + Light novel
       + Visual novel
-      + Game
 // how to address BYO , can i even predict future providers and the format they offer what is meant by contract how to enforce it
 
 === Bidirectional focused
@@ -52,7 +51,7 @@ Above are the main problems faced by me the developer atleast and what I wish to
 - most obvious and important is to enforce a single adaptder contract working for any kind of provider user may bring since version 1 scope is reliable providers shipped + only realiable providers add this gives us room but actual thing using *ANY* provider you being is still tricky , cannot know ahead of time what to display , hmmmm still again not sure if this counts as a major risk / limitation 
 - need to determine feasibility of setting up consistent pipeline and custom extension file or format or such a mechanism to  ensure data is consistently maintained 
 - conflicts can  arise , say anilist has  one anime as watching , and user has added mal as provider in that due to user migrating from mal to anilist user has that same anime as planning in their ( solution isolation  : entry existing on most  latest platform is picked as default (  we can also let user know that this is choosen is it correct aggregation conflict exists ) or let user solve conflicts by highlighting them )
-- initially limited to just anime , manga , lightnovel , visual novel , games 
+- initially limited to just anime , manga , lightnovel , visual novel 
 ( many other things like webnovels , doujinshi , live action adaptions , vocaloid etc etc may fall out of scope )
 */
 We hope you enjoy it once it's live
