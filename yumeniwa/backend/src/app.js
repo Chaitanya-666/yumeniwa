@@ -1,7 +1,9 @@
+// all packages here
 import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
-import { router as healthRouter } from "./routes/health.route.js";
+
+// also include common global middleware , eg to handle the error of 404 not found resource as no error is triggered there seperately
 import { errorHandler } from "./middlewares/errorHandler.middleware.js";
 import { notFound } from "./middlewares/notFound.middleware.js";
 const app = express();
@@ -18,11 +20,13 @@ app.use(express.urlencoded({ extended: true, limit: "16kb" }));
 app.use(cookieParser());
 
 // routes after this
-// also include common global middleware , eg to handle the error of 404 not found resource as no error is triggered there seperately
-
-// import all routers here , plug routers here to app
+// import just master router ( with exception of health router ), in master router everything else exists
+import { masterRouter } from "./routes/masterRouter.route.js";
+import { healthRouter } from "./routes/health.route.js";
+// route wiring goes here
+app.use("/api/v1", masterRouter);
 app.use("/health", healthRouter);
-
+// prevent from getting express html error page , get a json instead
 app.use(notFound);
 // at very last like a vaccum catch all errors
 app.use(errorHandler);
