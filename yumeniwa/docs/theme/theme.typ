@@ -70,18 +70,28 @@
 // ── Diagrams ────────────────────────────────────────────────────────────────
 // #diagram("er.drawio.svg", caption: [Entities and relationships]) <fig:er>
 // The leading "/" resolves from the docs/ folder (the project root), so this works from any chapter.
-// draw.io exports carry light/dark style overrides that Typst cannot read (shapes turn black). The plain colours are
-// also in the file, so the overrides are dropped here and the picture sits on a white panel.
+// draw.io SVG exports are recoloured to this theme (dark or light), on a transparent background:
+// strong boxes get the accent, lines and weak boxes the muted ink, fills the code tint. The drawing itself is untouched.
+// draw.io draws in plain black and white here; its light/dark style overrides are dropped because Typst can't read them.
+// Its text comes as black pictures, so each one is used as a stencil (mask) and filled with the ink colour.
 #let _diagram-svg(file) = {
   let svg = read("/diagrams/" + file)
   svg = svg.replace(regex("(?s)<foreignObject.*?</foreignObject>"), "")
   svg = svg.replace(regex(" style=\"[^\"]*(?:light-dark|var)\\([^\"]*\""), "")
+  svg = svg.replace(regex("<rect fill=\"#ffffff\" width=\"100%\" height=\"100%\"[^>]*/>"), "")
+  svg = svg.replace(regex("stroke=\"#000000\" stroke-width=\"2\""), "stroke=\"" + accent.to-hex() + "\" stroke-width=\"1.6\"")
+  svg = svg.replace("stroke=\"#000000\"", "stroke=\"" + ink-muted.to-hex() + "\"")
+  svg = svg.replace("fill=\"#ffffff\"", "fill=\"" + paper-code.to-hex() + "\"")
+  svg = svg.replace("fill=\"#000000\"", "fill=\"" + ink-muted.to-hex() + "\"")
+  svg = svg.replace(regex("<image (x=\"[^\"]*\" y=\"([^\"]*)\" width=\"[^\"]*\" height=\"[^\"]*\") xlink:href=\"[^\"]*\"/>"), m => {
+    let id = "t" + str(m.start)
+    "<g><mask id=\"" + id + "\" mask-type=\"alpha\" style=\"mask-type:alpha\" maskUnits=\"userSpaceOnUse\" " + m.captures.first() + ">" + m.text + "</mask><rect " + m.captures.first() + " fill=\"" + ink.to-hex() + "\" mask=\"url(#" + id + ")\"/></g>"
+  })
   bytes(svg)
 }
 #let diagram(file, caption: none, width: 100%) = figure(
-  if file.ends-with(".svg") {
-    block(fill: white, inset: 10pt, radius: 4pt, width: width, image(_diagram-svg(file), format: "svg", width: 100%))
-  } else { image("/diagrams/" + file, width: width) },
+  if file.ends-with(".svg") { image(_diagram-svg(file), format: "svg", width: width) }
+  else { image("/diagrams/" + file, width: width) },
   caption: caption,
 )
 
