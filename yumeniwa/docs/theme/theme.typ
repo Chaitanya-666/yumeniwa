@@ -26,9 +26,10 @@
   fill: tint(hue), stroke: (left: 3pt + hue), radius: (right: 4pt),
   inset: (left: 14pt, right: 12pt, y: 10pt),
   {
-    text(font: sans, size: size-label, weight: 700, tracking: 0.12em, fill: hue)[#upper(label)]
-    if title != none { h(0.6em); text(font: sans, size: 10pt, weight: 600, fill: ink)[#title] }
-    v(0.2em)
+    block(sticky: true, above: 0pt, below: 0.85em, {   // sticky: the label never sits alone at a page end
+      text(font: sans, size: size-label, weight: 700, tracking: 0.12em, fill: hue)[#upper(label)]
+      if title != none { h(0.6em); text(font: sans, size: 10pt, weight: 600, fill: ink)[#title] }
+    })
     set text(size: size-small + 0.5pt)
     body
   },
@@ -69,8 +70,18 @@
 // ── Diagrams ────────────────────────────────────────────────────────────────
 // #diagram("er.drawio.svg", caption: [Entities and relationships]) <fig:er>
 // The leading "/" resolves from the docs/ folder (the project root), so this works from any chapter.
+// draw.io exports carry light/dark style overrides that Typst cannot read (shapes turn black). The plain colours are
+// also in the file, so the overrides are dropped here and the picture sits on a white panel.
+#let _diagram-svg(file) = {
+  let svg = read("/diagrams/" + file)
+  svg = svg.replace(regex("(?s)<foreignObject.*?</foreignObject>"), "")
+  svg = svg.replace(regex(" style=\"[^\"]*(?:light-dark|var)\\([^\"]*\""), "")
+  bytes(svg)
+}
 #let diagram(file, caption: none, width: 100%) = figure(
-  image("/diagrams/" + file, width: width),
+  if file.ends-with(".svg") {
+    block(fill: white, inset: 10pt, radius: 4pt, width: width, image(_diagram-svg(file), format: "svg", width: 100%))
+  } else { image("/diagrams/" + file, width: width) },
   caption: caption,
 )
 

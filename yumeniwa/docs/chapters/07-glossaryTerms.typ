@@ -9,12 +9,15 @@
 / Store: A database that holds a user's records. It has two specialisations:
   - *Client store:* the store kept on a client's device, so that client keeps working offline.
   - *Central store:* the single store treated as the source of truth; client stores sync with it. In the current draft, syncing with providers also passes through it.
-/ Record: One tracked entry (one media item on the user's list) held in a store. By origin it is one of two specialisations:
+/ Record: The known facts about one title (name, description, type, provider), shared by all users. (Changed 30 Dec: it used to mean the user's own tracked entry, which is now the userEntry. See Chapter 3.) By origin it is one of two specialisations:
   - *Manual record:* created by the user without any provider. It syncs between stores but never with a provider.
   - *Provider record:* originated from a provider. It syncs between stores and, where that provider's API allows writes, with the provider.
 / Sync: The process that brings stores to the same state: the central store's version of each record is treated as true, and client stores are updated to match it.
 / Conflict: A state during sync in which two or more stores hold different versions of the same record. It is resolved by confirming which version is true, by comparing the central and client versions.
 // Entries below written down by Claude on 5 Dec 2026 from my own answers that day, on my request; the meaning is mine.
+// The next two and the Record change written down by Claude on 30 Dec 2026 from my decisions that day, on my request.
+/ userEntry: What one title means to one user: status, score, notes and dates. It belongs to exactly one user, points to one record, and must exist in at least one store.
+/ Synced (clientSynced): A client's private note of the last state it and the central store agreed on. Comparing each side with it shows which side changed. It is never shared between clients.
 / Remote: In Yumeniwa's Git analogy, the central store: each client syncs with it, as a local repository does with its remote.
 / Fast-forward (Yumeniwa): When a record changed on one side only, the change is applied to the other side automatically, without treating it as a conflict.
 / Aggregation: Yumeniwa collecting the user's records from a fixed set of providers into its own stores, like a funnel.
